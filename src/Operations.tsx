@@ -457,7 +457,7 @@ export function Forecast() {
   );
 }
 export function Inventory() {
-  const { s, act } = useApp(),
+  const { s, act, switchRole } = useApp(),
     next = offset(s.date, 1),
     need = requirements(getPlan(s, next).quantities);
   const [requestId, setRequestId] = useState("");
@@ -632,6 +632,25 @@ export function Inventory() {
           ))
         )}
       </section>
+      {getPlan(s, next).confirmed && (
+        <section className="card handoff">
+          <div>
+            <h2>Kitchen handoff</h2>
+            <p>
+              The confirmed prep list is scheduled for {fmt(next)}.{" "}
+              {need.some((n, i) => n > s.stock[i])
+                ? "Receive outstanding stock before cooking the full plan."
+                : "Current stock covers the planned portions."}
+            </p>
+          </div>
+          <button
+            className="secondary"
+            onClick={() => switchRole("Kitchen Staff")}
+          >
+            Open kitchen workspace
+          </button>
+        </section>
+      )}
       {item !== null && (
         <Modal
           title={
@@ -711,8 +730,9 @@ export function Inventory() {
   );
 }
 export function Kitchen() {
-  const { s, act } = useApp(),
+  const { s, act, go } = useApp(),
     p = getPlan(s, s.date),
+    next = offset(s.date, 1),
     [batch, setBatch] = useState<number | null>(null),
     [q, setQ] = useState(""),
     [issue, setIssue] = useState<number | null>(null),
@@ -730,6 +750,25 @@ export function Kitchen() {
           "."
         }
       />
+      {getPlan(s, next).confirmed && (
+        <section className="card handoff">
+          <div>
+            <h2>Tomorrow’s prep list is ready</h2>
+            <p>
+              {fmt(next, { weekday: "long", day: "numeric", month: "long" })} ·{" "}
+              {sum(getPlan(s, next).quantities)} portions
+            </p>
+          </div>
+          <button
+            className="secondary"
+            onClick={() =>
+              act({ type: "date", date: next }, "Opened the next service day.")
+            }
+          >
+            Open tomorrow’s prep list
+          </button>
+        </section>
+      )}
       {!p.confirmed ? (
         <section className="card">
           <CookingPot size={30} />
@@ -761,6 +800,19 @@ export function Kitchen() {
               tone="amber"
             />
           </div>
+          {done > 0 && (
+            <section className="card handoff">
+              <div>
+                <h2>Closing service?</h2>
+                <p>
+                  Record unsold meals and spoiled ingredients for {fmt(s.date)}.
+                </p>
+              </div>
+              <button className="secondary" onClick={() => go("Waste log")}>
+                Log leftovers
+              </button>
+            </section>
+          )}
           {done === total && (
             <div className="success">
               <CircleCheck />

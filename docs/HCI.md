@@ -12,6 +12,8 @@ The group draft describes a time-constrained vendor, kitchen staff using a share
 | Record end-of-day waste | Waste log → select staff → select meal or ingredient → enter amount and reason → review → submit | The entry, cost and weight appear. Undo reverses the record and associated stock adjustment. |
 | Analyse performance and report | Waste analytics → filter → compare against 6% → inspect vendor → Reports → configure → preview → export | The selected period and vendor appear in the CSV and printable report. |
 
+The workspace switcher stays visible across roles. Inventory links to the kitchen, the kitchen opens the dated prep list and waste log, and saved waste links to campus analytics. Opening Reports from analytics carries the selected period and vendor into the preview.
+
 ## Nielsen’s heuristics in the prototype
 
 | Principle | Design decision |

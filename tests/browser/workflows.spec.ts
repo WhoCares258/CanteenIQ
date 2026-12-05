@@ -60,14 +60,9 @@ test("plan, replenish, cook, report an issue, log waste, compare vendors and exp
   await expect(page.getByText("Pending", { exact: true }).last()).toBeVisible();
   await page.getByRole("button", { name: "Receive stock" }).click();
   await expect(page.getByText("Received", { exact: true })).toBeVisible();
-  await switchRole(page, "Kitchen Staff");
-  await page.getByRole("button", { name: "16 Nov 2026" }).click();
-  await page
-    .getByRole("dialog")
-    .getByRole("button", { name: /Tomorrow/ })
-    .click();
-  await expect(page.getByLabel("Service date")).toHaveValue("2026-11-17");
-  await page.getByRole("button", { name: "Apply date" }).click();
+  await page.getByRole("button", { name: "Open kitchen workspace" }).click();
+  await page.getByRole("button", { name: "Open tomorrow’s prep list" }).click();
+  await expect(page.getByRole("button", { name: "17 Nov 2026" })).toBeVisible();
   const chicken = page.locator("section.card").filter({
     has: page.getByRole("heading", { name: "Chicken Rice", exact: true }),
   });
@@ -79,7 +74,7 @@ test("plan, replenish, cook, report an issue, log waste, compare vendors and exp
   await chicken.getByRole("button", { name: "Report issue" }).click();
   await page.getByLabel("Issue", { exact: true }).selectOption("Service delay");
   await page.getByRole("button", { name: "Send issue" }).click();
-  await navigate(page, "Waste log");
+  await page.getByRole("button", { name: "Log leftovers" }).click();
   await page.getByLabel("Staff profile").selectOption("Daniel Tan");
   await page.getByLabel("Quantity (portions)").fill("4");
   await page.getByRole("button", { name: "Review entry" }).click();
@@ -96,7 +91,10 @@ test("plan, replenish, cook, report an issue, log waste, compare vendors and exp
   await page.getByRole("button", { name: "Undo entry" }).first().click();
   await switchRole(page, "Vendor Manager");
   await expect(page.getByText("Chicken Rice · Service delay")).toBeVisible();
-  await switchRole(page, "Campus Administrator");
+  await page.getByRole("group", { name: "Switch workspace" })
+    .getByRole("button", { name: "Kitchen" }).click();
+  await navigate(page, "Waste log");
+  await page.getByRole("button", { name: "Open campus analytics" }).click();
   await page.getByLabel("Reporting period").selectOption("1");
   await page
     .getByLabel("Vendor", { exact: true })
@@ -107,11 +105,9 @@ test("plan, replenish, cook, report an issue, log waste, compare vendors and exp
   await expect(page.getByRole("dialog")).toContainText("1.14 kg");
   await expect(page.getByRole("dialog")).toContainText("RM 12.60");
   await page.keyboard.press("Escape");
-  await navigate(page, "Reports");
-  await page
-    .getByLabel("Vendor", { exact: true })
-    .selectOption("Seri Rasa Café");
-  await page.getByLabel("Reporting period").selectOption("1");
+  await page.getByRole("button", { name: "Configure report" }).click();
+  await expect(page.getByLabel("Vendor", { exact: true })).toHaveValue("Seri Rasa Café");
+  await expect(page.getByLabel("Reporting period")).toHaveValue("1");
   await page.getByLabel("Include daily waste breakdown").check();
   await page.getByRole("button", { name: "Preview report" }).click();
   await expect(page.locator(".print-report")).toContainText(

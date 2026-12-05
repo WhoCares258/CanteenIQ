@@ -41,7 +41,7 @@ import {
 import { Kpi } from "./Operations";
 import { WasteChart } from "./Charts";
 export function WasteLog() {
-  const { s, act } = useApp(),
+  const { s, act, switchRole } = useApp(),
     [person, setPerson] = useState(staff[0]),
     [kind, setKind] = useState<Waste["kind"]>("Meal"),
     [item, setItem] = useState(0),
@@ -224,6 +224,23 @@ export function WasteLog() {
           )}
         </section>
       </div>
+      {logs.length > 0 && (
+        <section className="card handoff">
+          <div>
+            <h2>Waste figures updated</h2>
+            <p>
+              Saved entries are included in campus analytics for this service
+              date.
+            </p>
+          </div>
+          <button
+            className="secondary"
+            onClick={() => switchRole("Campus Administrator")}
+          >
+            Open campus analytics
+          </button>
+        </section>
+      )}
       {last && logs.some((w) => w.id === last) && (
         <div className="success">
           <CircleCheck size={19} />
@@ -272,7 +289,7 @@ export function WasteLog() {
   );
 }
 export function Analytics({ report = false }: { report?: boolean }) {
-  const { s } = useApp(),
+  const { s, go } = useApp(),
     admin = s.role === "Campus Administrator";
   const [days, setDays] = useState(7),
     [vendor, setVendor] = useState(admin ? "All vendors" : vendors[0]),
@@ -519,6 +536,11 @@ export function Analytics({ report = false }: { report?: boolean }) {
               </div>
             </div>
             {table(true)}
+            {admin && (
+              <div className="action-bar">
+                <button onClick={() => go("Reports")}>Configure report</button>
+              </div>
+            )}
           </section>
           <div className="kpi-grid">
             <Kpi

@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { X, Utensils, Sprout, Soup, CookingPot } from "lucide-react";
-import { type Action, type State, dishes } from "./model";
+import { type Action, type Role, type State, dishes } from "./model";
 export type Page =
   | "Overview"
   | "Demand forecast"
@@ -24,6 +24,7 @@ export type Controls = {
   act: (a: Action, message?: string) => boolean;
   go: (p: Page) => void;
   notice: (message: string) => void;
+  switchRole: (role: Role) => void;
 };
 export const Store = createContext<Controls | null>(null);
 export function useApp() {

@@ -142,6 +142,10 @@ export default function App() {
     window.scrollTo(0, 0);
   };
   function role(r: Role) {
+    if (current.current.role === r) {
+      go(nav[r][0]);
+      return;
+    }
     if (act({ type: "role", role: r }, "Switched to " + r + ".")) go(nav[r][0]);
   }
   function open(d: string) {
@@ -163,7 +167,7 @@ export default function App() {
   const tomorrow = getPlan(s, offset(s.date, 1)),
     notifications = s.issues.filter((i) => i.date <= s.date);
   return (
-    <Store.Provider value={{ s, act, go, notice }}>
+    <Store.Provider value={{ s, act, go, notice, switchRole: role }}>
       <a className="skip" href="#content">
         Skip to content
       </a>
@@ -259,7 +263,27 @@ export default function App() {
           </div>
         </aside>
         <div className="main-shell">
-          <header className="topbar">
+          <header className="role-bar">
+            <span className="role-bar-brand">
+              CanteenIQ <small>Campus cafeteria demo</small>
+            </span>
+            <div role="group" aria-label="Switch workspace">
+              {roles.map((r, i) => {
+                const Icon = [UserRound, CookingPot, UsersRound][i];
+                return (
+                  <button
+                    key={r}
+                    aria-pressed={s.role === r}
+                    onClick={() => role(r)}
+                  >
+                    <Icon size={16} />
+                    {["Vendor", "Kitchen", "Campus admin"][i]}
+                  </button>
+                );
+              })}
+            </div>
+          </header>
+          <div className="topbar">
             <div className="crumb">
               <button
                 className="icon-btn mobile-menu"
@@ -297,11 +321,16 @@ export default function App() {
                 {notifications.length > 0 && <i />}
               </button>
             </div>
-          </header>
+          </div>
           <main
             id="content"
             tabIndex={-1}
-            key={[s.date, s.role, page, revision].join("-")}
+            key={[
+              s.date,
+              s.role,
+              page === "Reports" ? "Waste analytics" : page,
+              revision,
+            ].join("-")}
           >
             {page === "Overview" ? (
               <Overview />

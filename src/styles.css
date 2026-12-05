@@ -1379,3 +1379,98 @@ dialog .day-switch {
 .quantity-stepper input::-webkit-inner-spin-button {
   appearance: none;
 }
+
+/* Campus workspaces share one role bar and a consistent action colour. */
+:root {
+  --forest: #2456a6;
+  --accent: #2456a6;
+  --muted: #526277;
+  --border: #dce5ef;
+  --soft: #f4f7fb;
+  background: #f4f7fb;
+  color: #172b45;
+}
+.sidebar {
+  background: #fbfcfe;
+}
+.nav-btn.active {
+  background: #e6efff;
+  color: #234f94;
+}
+.briefing {
+  background: #162f54;
+}
+.briefing p,
+.brief-label {
+  color: #e2eeff;
+}
+.hero-btn {
+  background: #e8f1ff;
+  color: #1f4278;
+}
+.card-link,
+.text-btn {
+  color: #2456a6;
+}
+.role-bar {
+  min-height: 64px;
+  background: #142747;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px clamp(20px, 2.45vw, 42px);
+}
+.role-bar-brand {
+  font-weight: 700;
+}
+.role-bar-brand small {
+  display: block;
+  color: #c3d3e9;
+}
+.role-bar [role="group"] {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-radius: 10px;
+  padding: 4px;
+  background: #1c365d;
+}
+.role-bar button {
+  min-height: 36px;
+  padding: 5px 10px;
+  color: #e7effc;
+  background: transparent;
+}
+.role-bar button[aria-pressed="true"] {
+  color: white;
+  background: #2a60b9;
+}
+.handoff {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  background: #f7faff;
+  border-color: #ceddf3;
+}
+@media (max-width: 480px) {
+  .role-bar {
+    padding: 9px 12px;
+  }
+  .role-bar [role="group"] {
+    max-width: 100%;
+  }
+  .role-bar button {
+    padding: 5px 7px;
+    font-size: 0.78rem;
+  }
+}
+@media print {
+  .role-bar {
+    display: none !important;
+  }
+}
